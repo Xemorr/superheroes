@@ -7,7 +7,7 @@ skin:
 skills:
   tiny:
     skill: ATTRIBUTE
-    unique_key: "MtLadyAttributes"
+    unique_key: "TinkerbellAttributes"
     operation: MULTIPLY_SCALAR
     attributes:
       SCALE: 0.25

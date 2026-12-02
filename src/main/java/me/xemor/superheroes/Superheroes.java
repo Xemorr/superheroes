@@ -12,6 +12,7 @@ import me.xemor.superheroes.skills.implementations.*;
 import me.xemor.userinterface.ChestHandler;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.command.CommandMap;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.defaults.BukkitCommand;
@@ -121,10 +122,15 @@ public final class Superheroes extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onServerLoad(ServerLoadEvent e) {
-        this.configHandler.loadSuperheroes(this.heroHandler);
-        this.rerollHandler = new RerollHandler();
-        this.getServer().getPluginManager().registerEvents(this.rerollHandler, this);
-        this.heroHandler.handlePlayerData();
+        try {
+            this.configHandler.loadSuperheroes(this.heroHandler);
+            this.rerollHandler = new RerollHandler();
+            this.getServer().getPluginManager().registerEvents(this.rerollHandler, this);
+            this.heroHandler.handlePlayerData();
+        } catch (Exception ex) {
+            Bukkit.getServer().getPluginManager().disablePlugin(this);
+            throw new RuntimeException(ex);
+        }
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

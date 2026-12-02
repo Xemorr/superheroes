@@ -25,6 +25,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -131,7 +132,7 @@ public class Superhero {
             distance = dist;
             closest = dye;
         }
-        return Material.getMaterial((closest.name() + "_WOOL").toUpperCase());
+        return Material.getMaterial((closest.name() + "_WOOL").toUpperCase(Locale.ROOT));
     }
 
     @Override

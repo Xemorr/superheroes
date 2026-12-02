@@ -134,6 +134,7 @@ public class ConfigHandler {
 
     public ObjectMapper setupObjectMapper() {
         ObjectMapper objectMapper = ConfigurationData.setupObjectMapperForConfigurationData(new ObjectMapper(new YAMLFactory()));
+        objectMapper = objectMapper.setLocale(Locale.ROOT);
         if (superheroes.hasSkillsLibrary()) objectMapper = SkillsLibrary.getInstance().setupObjectMapper(objectMapper);
         objectMapper.registerSubtypes(Skill.getNamedTypes());
         objectMapper.registerSubtypes(Spells.getNamedTypes());
@@ -142,6 +143,7 @@ public class ConfigHandler {
 
     public void loadSuperheroes(HeroHandler heroHandler) {
         ObjectMapper objectMapper = setupObjectMapper();
+        superheroes.getLogger().info("Jackson Version to load Superheroes is: %s".formatted(objectMapper.version()));
         Map<String, Superhero> nameToSuperhero = Arrays.stream(getPowersFolder().listFiles())
                 .parallel()
                 .filter((file) -> file.getName().endsWith(".yml") || file.getName().endsWith(".yaml"))

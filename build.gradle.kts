@@ -1,12 +1,12 @@
 group = "me.xemor"
-version = "9.1.1"
+version = "9.1.4"
 description = "superheroes"
-java.sourceCompatibility = JavaVersion.VERSION_21
+java.sourceCompatibility = JavaVersion.VERSION_25
 
 plugins {
     java
     `maven-publish`
-    id("com.gradleup.shadow") version("8.3.6")
+    id("com.gradleup.shadow") version("9.5.1")
     id("io.sentry.jvm.gradle") version("3.12.0")
 }
 
@@ -45,7 +45,7 @@ dependencies {
     compileOnly("com.fasterxml.jackson.core:jackson-databind:2.18.2")
     compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.7.0")
     shadow("org.lushplugins.unifiedprotection:UnifiedProtection-bukkit:1.0.0-alpha14")
-    shadow("me.xemor:configurationdata:4.4.10")
+    shadow("me.xemor:configurationdata:5.0.1")
     shadow("org.bstats:bstats-bukkit:1.7")
     shadow("me.xemor:userinterfaces:2.0.2-SNAPSHOT")
     shadow("org.jetbrains:annotations:20.1.0")

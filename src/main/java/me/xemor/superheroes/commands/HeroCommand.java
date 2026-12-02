@@ -15,6 +15,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class HeroCommand implements CommandExecutor, TabExecutor {
     private final ConfigHandler configHandler;
@@ -47,7 +48,7 @@ public class HeroCommand implements CommandExecutor, TabExecutor {
         if (args.length >= 1) {
             SubCommands commandType;
             try {
-                commandType = SubCommands.valueOf(args[0].toUpperCase());
+                commandType = SubCommands.valueOf(args[0].toUpperCase(Locale.ROOT));
             } catch (IllegalArgumentException e) {
                 sender.sendMessage(MiniMessage.miniMessage().deserialize(ConfigHandler.getLanguageYAML().chatLanguageSettings().getInvalidCommandMessage(), Placeholder.unparsed("player", sender.getName())));
                 return true;
@@ -82,7 +83,7 @@ public class HeroCommand implements CommandExecutor, TabExecutor {
         else if (args.length > 1) {
             SubCommands subCommand;
             try {
-                subCommand = SubCommands.valueOf(args[0].toUpperCase());
+                subCommand = SubCommands.valueOf(args[0].toUpperCase(Locale.ROOT));
                 tabComplete = switch (subCommand) {
                     case SELECT -> selectCommand.tabComplete(sender, args);
                     case RELOAD -> reloadCommand.tabComplete(sender, args);
